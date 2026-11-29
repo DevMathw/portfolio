@@ -10,7 +10,7 @@ import { getTexts } from "@/components/language/texts";
 
 // Sin porcentajes: un "95%" autoasignado no es comprobable y a un cliente
 // no le dice nada. Qué usas a diario sí.
-const SKILLS_PRIMARY = ["PHP", "CodeIgniter", "JavaScript", "MySQL", "PostgreSQL"];
+const SKILLS_PRIMARY = ["JavaScript", "React", "Node.js", "PHP", "MySQL", "PostgreSQL"];
 
 const CV_FILES = {
   en: "/cv_mat_en.pdf",
@@ -18,7 +18,7 @@ const CV_FILES = {
 };
 
 const SKILLS_TAGS = [
-  "React", "Node.js", "Python", "Django",
+  "TypeScript", "Next.js", "CodeIgniter", "Python", "Django",
   "APIs REST", "Git / GitHub", "UX / UI", "AI",
 ];
 

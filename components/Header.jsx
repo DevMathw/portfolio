@@ -48,7 +48,7 @@ export default function Header({ language }) {
                 <polyline points="12 5 19 12 12 19" />
               </svg>
             </button>
-            <button className="btn btn-ghost" onClick={() => scrollTo("service")}>
+            <button className="btn btn-ghost" onClick={() => scrollTo("work")}>
               {t.cta2}
             </button>
           </div>

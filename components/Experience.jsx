@@ -30,7 +30,18 @@ import { getTexts } from "@/components/language/texts";
  * trayectoria con huecos es creíble; una inflada deja de serlo entera.
  */
 
-const EXPERIENCE = [];
+const EXPERIENCE = [
+  {
+    period: { en: "Aug 2022 — Dec 2025", es: "Ago 2022 — Dic 2025" },
+    role: { en: "Software Developer — Full Stack", es: "Desarrollador de Software — Full Stack" },
+    company: "Fábrica de Tecnología (Conectera)",
+    summary: {
+      en: "Designed and shipped end-to-end a budget and purchase-order management system with multi-step approval flows, giving finance and operations real-time visibility into spend. Integrated 5+ third-party REST APIs, optimised high-traffic MySQL queries, and worked in agile sprints with finance, operations and product, from scoping to QA and incident resolution.",
+      es: "Diseñé y entregué de punta a punta un sistema de gestión de presupuestos y órdenes de compra con flujos de aprobación de varios pasos, que dio a finanzas y operaciones visibilidad en tiempo real del gasto. Integré más de 5 APIs REST de terceros, optimicé consultas MySQL de alto tráfico y trabajé en sprints ágiles con finanzas, operaciones y producto, desde el alcance hasta QA y resolución de incidentes.",
+    },
+    stack: ["PHP", "CodeIgniter", "JavaScript", "MySQL", "REST APIs"],
+  },
+];
 
 /** El nav y el observer se enganchan a esto: al rellenar EXPERIENCE la
  *  sección y su enlace de navegación aparecen solos, sin tocar nada más. */

@@ -10,7 +10,7 @@ to maintain.
 
 ## Preview
 
-![Portfolio preview](./public/preview.png)
+![Portfolio preview](./public/preview-en.jpg)
 
 ---
 

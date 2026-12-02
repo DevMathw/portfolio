@@ -36,8 +36,8 @@ const EXPERIENCE = [
     role: { en: "Software Developer — Full Stack", es: "Desarrollador de Software — Full Stack" },
     company: "Fábrica de Tecnología (Conectera)",
     summary: {
-      en: "Designed and shipped end-to-end a budget and purchase-order management system with multi-step approval flows, giving finance and operations real-time visibility into spend. Integrated 5+ third-party REST APIs, wrote and maintained MySQL queries, and worked in agile sprints with finance, operations and product, from scoping to QA and incident resolution.",
-      es: "Diseñé y entregué de punta a punta un sistema de gestión de presupuestos y órdenes de compra con flujos de aprobación de varios pasos, que dio a finanzas y operaciones visibilidad en tiempo real del gasto. Integré más de 5 APIs REST de terceros, escribí y mantuve consultas MySQL y trabajé en sprints ágiles con finanzas, operaciones y producto, desde el alcance hasta QA y resolución de incidentes.",
+      en: "Designed and shipped end-to-end a budget and purchase-order management system with multi-step approval flows, giving finance and operations real-time visibility into spend. Wrote and maintained MySQL queries and worked in agile sprints with finance, operations and product, from scoping to QA and incident resolution.",
+      es: "Diseñé y entregué de punta a punta un sistema de gestión de presupuestos y órdenes de compra con flujos de aprobación de varios pasos, que dio a finanzas y operaciones visibilidad en tiempo real del gasto. Escribí y mantuve consultas MySQL y trabajé en sprints ágiles con finanzas, operaciones y producto, desde el alcance hasta QA y resolución de incidentes.",
     },
     stack: ["PHP", "CodeIgniter", "JavaScript", "MySQL", "REST APIs"],
   },

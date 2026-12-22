@@ -4,8 +4,7 @@ import { getTexts } from "@/components/language/texts";
 
 /**
  * Work — proyectos destacados
- * - Cards con hover sutil y microinteracciones
- * - Ícono, tags de tecnología y enlaces por proyecto
+ * - Captura recortada a 16:10, cuerpo, tags y pie con enlaces
  * - Grid de 2 columnas en desktop
  *
  * Las animaciones on-scroll las gestiona el observer único de page.js.
@@ -13,7 +12,6 @@ import { getTexts } from "@/components/language/texts";
 
 const PROJECTS = [
   {
-    icon: "◈",
     name: {
       en: "Personal Portfolio Website",
       es: "Portfolio Personal",
@@ -28,7 +26,6 @@ const PROJECTS = [
     shot: "/projects/portfolio.webp",
   },
   {
-    icon: "◐",
     name: {
       en: "Personal Finance App",
       es: "App de Finanzas Personales",
@@ -43,7 +40,6 @@ const PROJECTS = [
     shot: "/projects/finance.webp",
   },
   {
-    icon: "◎",
     name: {
       en: "UX Auditor",
       es: "Auditor UX",
@@ -58,7 +54,6 @@ const PROJECTS = [
     shot: "/projects/ux-auditor.webp",
   },
   {
-    icon: "◇",
     name: {
       en: "To-Do App",
       es: "App Gestor de Tareas",
@@ -96,66 +91,63 @@ export default function Work({ language }) {
 
             return (
               <article key={project.code ?? project.name.en} className="project-card fade-up" data-delay={i % 2 === 0 ? "1" : "2"}>
-                {/* Captura: es lo primero que se escanea, antes de leer nada */}
+                {/* La captura es lo primero que se escanea. Proporción fija
+                    16:10 por CSS: las cuatro originales tienen formatos
+                    distintos y sin recorte uniforme la retícula se veía
+                    desalineada. */}
                 <Image
                   className="project-thumb"
                   src={project.shot}
                   alt={projectName}
                   width={800}
                   height={500}
-                  sizes="(max-width: 768px) 100vw, 480px"
+                  sizes="(max-width: 768px) 100vw, 580px"
                 />
 
-                {/* Header */}
-                <div className="project-card-header">
-                  <div className="project-icon" aria-hidden="true">
-                    {project.icon}
+                <div className="project-body">
+                  <div>
+                    <h3 className="project-name">{projectName}</h3>
+                    <p className="project-desc">{projectDesc}</p>
                   </div>
-                  <div className="project-links">
-                    {project.live ? (
-                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-link"aria-label={`${projectName} – live site`}>
-                        {t.live}
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                          <polyline points="15 3 21 3 21 9" />
-                          <line x1="10" y1="14" x2="21" y2="3" />
-                        </svg>
-                      </a>
-                    ) : (
-                      <span className="project-link project-link--disabled" aria-disabled="true" title={t.comingSoon}>
-                        {t.live}
-                      </span>
-                    )}
-                    {project.code ? (
-                      <a href={project.code} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`${projectName} – source code`}>
-                        {t.code}
-                        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <polyline points="16 18 22 12 16 6" />
-                          <polyline points="8 6 2 12 8 18" />
-                        </svg>
-                      </a>
-                    ) : (
-                      <span className="project-link project-link--disabled" aria-disabled="true"title={t.comingSoon}>
-                        {t.code}
-                      </span>
-                    )}
-                  </div>
-                </div>
 
-                {/* Body */}
-                <div>
-                  <h3 className="project-name">{projectName}</h3>
-                  <p className="project-desc">{projectDesc}</p>
-                </div>
-
-                {/* Footer */}
-                <div className="project-footer">
                   <div className="project-tags">
                     {project.tags.map((tag) => (
                       <span key={tag} className="project-tag">
                         {tag}
                       </span>
                     ))}
+                  </div>
+
+                  <div className="project-footer">
+                    <div className="project-links">
+                      {project.live ? (
+                        <a href={project.live} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`${projectName} \u2013 live site`}>
+                          {t.live}
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                            <polyline points="15 3 21 3 21 9" />
+                            <line x1="10" y1="14" x2="21" y2="3" />
+                          </svg>
+                        </a>
+                      ) : (
+                        <span className="project-link project-link--disabled" aria-disabled="true" title={t.comingSoon}>
+                          {t.live}
+                        </span>
+                      )}
+                      {project.code ? (
+                        <a href={project.code} target="_blank" rel="noopener noreferrer" className="project-link" aria-label={`${projectName} \u2013 source code`}>
+                          {t.code}
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <polyline points="16 18 22 12 16 6" />
+                            <polyline points="8 6 2 12 8 18" />
+                          </svg>
+                        </a>
+                      ) : (
+                        <span className="project-link project-link--disabled" aria-disabled="true" title={t.comingSoon}>
+                          {t.code}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
               </article>

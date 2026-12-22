@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTexts } from "@/components/language/texts";
 import { SERVICES } from "@/components/Services";
 
@@ -30,7 +31,8 @@ export default function Footer({ language }) {
           {/* Marca + llamada final */}
           <div className="footer-brand">
             <span className="footer-logo">
-              mat<span style={{ color: "var(--text-accent)" }}>.</span>dev
+              <Image src="/brand/mark.png" alt="" width={40} height={40} />
+              mathw<span>.</span>dev
             </span>
             <p className="footer-pitch">{t.pitch}</p>
             <a className="btn btn-primary footer-cta" href="#contact">

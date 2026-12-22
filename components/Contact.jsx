@@ -291,15 +291,16 @@ export default function Contact({ language }) {
 
             {/* Mucha gente no rellena formularios: se le da una vía directa
                 y una expectativa de respuesta, que baja la fricción. */}
-            <p className="contact-alt">
-              <span>
-                {t.altIntro}{" "}
+            <aside className="contact-aside">
+              <p className="contact-alt">
+                <span className="contact-alt-label">{t.directLabel}</span>
+                <span>{t.altIntro}</span>
                 <a href="mailto:dev.mathew.coded@gmail.com">
                   dev.mathew.coded@gmail.com
                 </a>
-              </span>
-              <span className="contact-reply">{t.replyTime}</span>
-            </p>
+              </p>
+              <p className="contact-reply">{t.replyTime}</p>
+            </aside>
           </div>
         </div>
       </section>

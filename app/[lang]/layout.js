@@ -1,4 +1,4 @@
-import { DM_Sans, DM_Mono } from "next/font/google";
+import { Instrument_Sans, DM_Mono } from "next/font/google";
 import { notFound } from "next/navigation";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
@@ -15,16 +15,19 @@ import { LANGUAGES, DEFAULT_LANGUAGE, getTexts } from "@/components/language/tex
  */
 
 // ── Fuentes ──────────────────────────────────────────────────
-const dmSans = DM_Sans({
+// Instrument Sans en vez de DM Sans: misma familia variable y un peso
+// menos que cargar, pero con carácter propio. DM Sans es la fuente por
+// defecto de medio internet y hacía que el sitio pareciera una plantilla.
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
-  variable: "--font-dm-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-instrument",
   display: "swap",
 });
 
 const dmMono = DM_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"],
   variable: "--font-dm-mono",
   display: "swap",
 });
@@ -39,18 +42,18 @@ export const dynamicParams = false;
 
 const META = {
   en: {
-    title: "mat.dev — Freelance web development & automation",
+    title: "mathw.dev — Freelance web development & automation",
     description:
       "I build, improve and maintain web applications for businesses. Full-stack development with PHP, JavaScript, React and Node.js.",
     ogLocale: "en_US",
-    previewAlt: "mat.dev — portfolio preview",
+    previewAlt: "mathw.dev — portfolio preview",
   },
   es: {
-    title: "mat.dev — Desarrollo web y automatización freelance",
+    title: "mathw.dev — Desarrollo web y automatización freelance",
     description:
       "Construyo, mejoro y mantengo aplicaciones web para empresas. Desarrollo full-stack con PHP, JavaScript, React y Node.js.",
     ogLocale: "es_ES",
-    previewAlt: "mat.dev — vista previa del portafolio",
+    previewAlt: "mathw.dev — vista previa del portafolio",
   },
 };
 
@@ -88,7 +91,7 @@ export async function generateMetadata({ params }) {
       title: m.title,
       description: m.description,
       url: `${SITE_URL}/${lang}`,
-      siteName: "mat.dev",
+      siteName: "mathw.dev",
       locale: m.ogLocale,
       type: "website",
       images: [
@@ -109,7 +112,7 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+    { media: "(prefers-color-scheme: dark)", color: "#050505" },
     { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
   ],
 };
@@ -143,7 +146,7 @@ function buildJsonLd(lang) {
     mainEntity: {
       "@type": "Person",
       name: "Mateo Garcia",
-      alternateName: "mat.dev",
+      alternateName: "mathw.dev",
       url: SITE_URL,
       jobTitle: lang === "es" ? "Desarrollador Full-stack" : "Full-stack Developer",
       description: m.description,
@@ -176,7 +179,7 @@ export default async function RootLayout({ children, params }) {
     <html
       lang={lang}
       suppressHydrationWarning
-      className={`${dmSans.variable} ${dmMono.variable}`}
+      className={`${instrument.variable} ${dmMono.variable}`}
     >
       <head>
         {/* El JSON-LD sí va como <script> nativo: es dato, no código, y React

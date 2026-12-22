@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useActiveSection } from "@/components/hooks/useActiveSection";
 import { useMediaQuery } from "@/components/hooks/useMediaQuery";
 import { getTexts } from "@/components/language/texts";
@@ -38,7 +39,17 @@ export default function Navbar({ language, theme, toggleTheme }) {
   const other = language === "en" ? "es" : "en";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 12);
+      // Progreso de lectura. Se escribe como variable CSS en vez de como
+      // estado para no re-renderizar el nav en cada píxel de scroll.
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      document.documentElement.style.setProperty(
+        "--scroll-progress",
+        scrollable > 0 ? String(Math.min(window.scrollY / scrollable, 1)) : "0"
+      );
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -94,6 +105,7 @@ export default function Navbar({ language, theme, toggleTheme }) {
   return (
     <>
       <nav className={`site-nav${scrolled ? " is-scrolled" : ""}`} aria-label="Main">
+        <span className="nav-progress" aria-hidden="true" />
         <div className="navbar-inner">
           {/* Logo */}
           <a
@@ -104,7 +116,8 @@ export default function Navbar({ language, theme, toggleTheme }) {
               scrollTo("home");
             }}
           >
-            mat<span>.</span>dev
+            <Image src="/brand/mark.png" alt="" width={44} height={44} priority />
+            mathw<span>.</span>dev
           </a>
 
           {/* Links desktop */}
@@ -132,13 +145,13 @@ export default function Navbar({ language, theme, toggleTheme }) {
             {/* Enlace y no botón: cambiar de idioma ES navegar. Así el
                 lector de pantalla lo anuncia como enlace, funciona abrir en
                 pestaña nueva, y Google puede rastrear la otra versión. */}
-            <Link
-              className="lang-btn"
-              href={`/${other}`}
-              hrefLang={other}
-              aria-label={t.toggleLanguage}
-            >
+            <Link className="lang-btn" href={`/${other}`} hrefLang={other}>
               <span lang={other}>{other.toUpperCase()}</span>
+              {/* Texto oculto en vez de aria-label: un aria-label SUSTITUYE
+                  al texto visible, y entonces el nombre accesible ("Cambiar
+                  a inglés") ya no contiene lo que se lee en pantalla ("EN"),
+                  así que el control por voz no encuentra el botón. */}
+              <span className="sr-only">{t.toggleLanguage}</span>
             </Link>
 
             {/* Toggle tema */}

@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Image from "next/image";
 
 export const metadata = {
-  title: "Page not found — mat.dev",
+  title: "Page not found — mathw.dev",
   robots: { index: false, follow: true },
 };
 
@@ -9,6 +10,13 @@ export default function NotFound() {
   return (
     <section className="notfound">
       <div className="notfound-inner">
+        <Image
+          className="notfound-mark"
+          src="/brand/mark.png"
+          alt=""
+          width={144}
+          height={144}
+        />
         <span className="notfound-code">404</span>
         <h1 className="notfound-title">This page doesn&apos;t exist</h1>
         <p className="notfound-text">

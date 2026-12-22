@@ -10,17 +10,44 @@ import { getTexts } from "@/components/language/texts";
 
 // Sin porcentajes: un "95%" autoasignado no es comprobable y a un cliente
 // no le dice nada. Qué usas a diario sí.
-const SKILLS_PRIMARY = ["JavaScript", "React", "Node.js", "PHP", "MySQL", "PostgreSQL"];
+//
+// Agrupado por categoría: antes eran 15 chips en una fila indiferenciada
+// donde PHP y "UX / UI" pesaban lo mismo. `core` marca lo que se usa a
+// diario y se pinta en lima; el resto queda en segundo plano.
+const STACK = [
+  {
+    group: "backend",
+    items: [
+      { name: "PHP", core: true },
+      { name: "Node.js", core: true },
+      { name: "MySQL", core: true },
+      { name: "PostgreSQL", core: true },
+      { name: "CodeIgniter" },
+      { name: "Python" },
+      { name: "Django" },
+      { name: "APIs REST" },
+    ],
+  },
+  {
+    group: "frontend",
+    items: [
+      { name: "JavaScript", core: true },
+      { name: "React", core: true },
+      { name: "TypeScript" },
+      { name: "Next.js" },
+      { name: "UX / UI" },
+    ],
+  },
+  {
+    group: "tooling",
+    items: [{ name: "Git / GitHub" }, { name: "AI" }],
+  },
+];
 
 const CV_FILES = {
   en: "/cv_mat_en.pdf",
   es: "/cv_mat_es.pdf",
 };
-
-const SKILLS_TAGS = [
-  "TypeScript", "Next.js", "CodeIgniter", "Python", "Django",
-  "APIs REST", "Git / GitHub", "UX / UI", "AI",
-];
 
 export default function About({ language }) {
   const t = getTexts(language).about;
@@ -35,15 +62,6 @@ export default function About({ language }) {
           <div className="fade-up" data-delay="1">
             <h2 className="section-title">{t.label}</h2>
             <p className="about-bio">{t.bio}</p>
-
-            <p className="section-label section-label--block">{t.tagsTitle}</p>
-            <div className="skill-tags">
-              {SKILLS_TAGS.map((tag) => (
-                <span key={tag} className="skill-tag">
-                  {tag}
-                </span>
-              ))}
-            </div>
 
             {/* El CV es material secundario: vive aquí, junto a la bio, y no
                 compitiendo con la llamada a la acción del hero. */}
@@ -61,14 +79,26 @@ export default function About({ language }) {
             </a>
           </div>
 
-          {/* Skills */}
+          {/* Stack, agrupado */}
           <div className="fade-up" data-delay="2">
             <p className="section-label section-label--block">{t.skillsTitle}</p>
-            <div className="skill-tags">
-              {SKILLS_PRIMARY.map((tech) => (
-                <span key={tech} className="skill-tag skill-tag--core">
-                  {tech}
-                </span>
+            <div className="stack-groups">
+              {STACK.map((cat) => (
+                <div key={cat.group}>
+                  <span className="stack-group-title">
+                    {t.stackGroups[cat.group]}
+                  </span>
+                  <div className="skill-tags">
+                    {cat.items.map((tech) => (
+                      <span
+                        key={tech.name}
+                        className={`skill-tag${tech.core ? " skill-tag--core" : ""}`}
+                      >
+                        {tech.name}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               ))}
             </div>
           </div>

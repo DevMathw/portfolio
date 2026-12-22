@@ -42,8 +42,8 @@ export const SERVICES = [
       ],
     },
     price: {
-      en: "From USD 800",
-      es: "Desde COP 1.500.000",
+      en: "USD 800",
+      es: "COP 1.500.000",
     },
   },
   {
@@ -71,9 +71,10 @@ export const SERVICES = [
       ],
     },
     price: {
-      en: "From USD 1,500",
-      es: "Desde COP 2.500.000",
+      en: "USD 1,500",
+      es: "COP 2.500.000",
     },
+    featured: true,
   },
   {
     id: "soporte",
@@ -100,9 +101,10 @@ export const SERVICES = [
       ],
     },
     price: {
-      en: "From USD 350 / month",
-      es: "Desde COP 600.000 / mes",
+      en: "USD 350",
+      es: "COP 600.000",
     },
+    recurring: true,
   },
 ];
 
@@ -133,13 +135,13 @@ export default function Services({ language }) {
                  borde, hover); service-card solo añade el layout propio. */
               <article
                 key={service.id}
-                className="project-card service-card fade-up"
+                className={`project-card service-card fade-up${
+                  service.featured ? " service-card--featured" : ""
+                }`}
                 data-delay={String(i + 1)}
               >
-                <div>
-                  <h3 className="project-name">{name}</h3>
-                  <p className="project-desc">{desc}</p>
-                </div>
+                <h3 className="project-name">{name}</h3>
+                <p className="project-desc">{desc}</p>
 
                 <ul className="service-includes">
                   {includes.map((item) => (
@@ -148,7 +150,11 @@ export default function Services({ language }) {
                 </ul>
 
                 <p className="service-price">
-                  <span className="badge">{price}</span>
+                  <span className="service-price-from">{t.from}</span>
+                  <span className="service-price-amount">{price}</span>
+                  {service.recurring && (
+                    <span className="service-price-period">{t.perMonth}</span>
+                  )}
                 </p>
               </article>
             );

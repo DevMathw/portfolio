@@ -5,7 +5,7 @@ import { getTexts } from "@/components/language/texts";
 /**
  * Header — sección hero
  * - Dos columnas: propuesta de valor + medallón de marca
- * - Fila de datos duros (experiencia, stack, zona horaria) bajo los CTA:
+ * - Fila de datos duros (stack, zona horaria) bajo los CTA:
  *   es lo que un reclutador busca en los primeros segundos y antes había
  *   que leer hasta "Sobre mí" para encontrarlo
  * - La retícula de fondo y el halo lima los dibuja el CSS (.hero::before /
@@ -68,11 +68,11 @@ export default function Header({ language }) {
             su anillo lima; el arco exterior lo añade el CSS. */}
         <div className="hero-image-wrap fade-up" data-delay="2">
           <Image
-            src="/brand/robot.webp"
+            src="/brand/mark.png"
             alt={t.imageAlt}
-            width={760}
-            height={760}
-            sizes="(max-width: 768px) 210px, 340px"
+            width={512}
+            height={512}
+            sizes="(max-width: 768px) 114px, 184px"
             priority
           />
         </div>

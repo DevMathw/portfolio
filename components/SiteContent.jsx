@@ -4,7 +4,6 @@ import Navbar from "@/components/Navbar";
 import Header from "@/components/Header";
 import Services from "@/components/Services";
 import Work from "@/components/Work";
-import Experience from "@/components/Experience";
 import About from "@/components/About";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
@@ -84,7 +83,6 @@ export default function SiteContent({ language }) {
       <Header language={language} />
       <Services language={language} />
       <Work language={language} />
-      <Experience language={language} />
       <About language={language} />
       <Contact language={language} />
       <Footer language={language} />

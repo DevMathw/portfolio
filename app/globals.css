@@ -312,15 +312,7 @@ body::before {
   text-decoration: none;
   flex-shrink: 0;
 }
-.nav-logo img {
-  width: 22px;
-  height: 22px;
-  margin-right: 9px;
-  display: block;
-  transition: transform var(--duration) var(--ease-out);
-}
 .nav-logo:hover { color: var(--text-primary); }
-.nav-logo:hover img { transform: rotate(-90deg); }
 .nav-logo span { color: var(--accent-text); }
 
 .nav-links {
@@ -520,7 +512,7 @@ body::before {
   flex-wrap: wrap;
 }
 
-/* Datos duros bajo los CTA: experiencia, stack y zona horaria. Es lo que
+/* Datos duros bajo los CTA: stack y zona horaria. Es lo que
    un reclutador busca en los primeros cinco segundos. */
 .hero-meta {
   display: flex;
@@ -545,13 +537,22 @@ body::before {
   margin: 0;
 }
 
-/* Medallón de marca: el robot recortado en círculo sobre su anillo lima.
-   El arco exterior es CSS, no parte de la imagen. */
+/* Medallón de marca. El logotipo es un glifo lima sobre transparente, así
+   que el disco lo dibuja el CSS. Se queda oscuro también en tema claro a
+   propósito: es la placa de la marca, no una superficie de la interfaz. */
+/* El arco exterior es CSS, no parte de la imagen. */
 .hero-image-wrap {
   position: relative;
   justify-self: center;
+  display: grid;
+  place-items: center;
   width: min(340px, 72vw);
   aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 34%, rgba(170,216,18,0.14), transparent 68%),
+    #0d0d0f;
+  border: 1px solid var(--border-subtle);
 }
 .hero-image-wrap::after {
   content: '';
@@ -564,10 +565,9 @@ body::before {
   pointer-events: none;
 }
 .hero-image-wrap img {
-  width: 100%;
+  width: 54%;
   height: auto;
   display: block;
-  border-radius: 50%;
   position: relative;
   z-index: 1;
   animation: float 7s ease-in-out infinite;
@@ -808,97 +808,6 @@ body::before {
   color: var(--text-tertiary);
   cursor: not-allowed;
   pointer-events: none;
-}
-
-/* ── Experiencia (línea de tiempo) ─────────────────────────── */
-.timeline {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  position: relative;
-  max-width: 860px;
-}
-
-.timeline::before {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 10px;
-  bottom: 10px;
-  width: 1px;
-  background: linear-gradient(
-    180deg,
-    var(--accent-line) 0%,
-    var(--border-default) 30%,
-    var(--border-subtle) 85%,
-    transparent 100%
-  );
-}
-
-.timeline-item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 11px 1fr;
-  gap: var(--space-lg);
-  padding-bottom: var(--space-xl);
-}
-.timeline-item:last-child { padding-bottom: 0; }
-
-.timeline-marker {
-  width: 11px;
-  height: 11px;
-  border-radius: 50%;
-  margin-top: 7px;
-  background: var(--bg-base);
-  border: 2px solid var(--border-strong);
-}
-.timeline-item:first-child .timeline-marker {
-  border-color: var(--accent);
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-subtle);
-}
-
-.timeline-body {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: var(--space-lg);
-}
-
-.timeline-period {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-bottom: 7px;
-}
-
-.timeline-role {
-  font-size: 1.0625rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: var(--text-primary);
-  margin-bottom: 9px;
-}
-
-.timeline-company {
-  color: var(--accent-text);
-  font-weight: 500;
-}
-
-.timeline-summary {
-  font-size: 0.9375rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
-  margin-bottom: var(--space-md);
-}
-
-.timeline-stack {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
 }
 
 /* ── Sobre mí ──────────────────────────────────────────────── */
@@ -1375,7 +1284,6 @@ footer {
   .footer-grid { gap: var(--space-xl); }
   .form-row    { grid-template-columns: 1fr; }
 
-  .timeline-body { padding: var(--space-md); }
   .section-desc  { margin-bottom: var(--space-xl); }
 }
 
@@ -1438,14 +1346,13 @@ footer {
 [data-theme="light"] .hero-label { background: rgba(5,5,5,0.015); }
 [data-theme="light"] footer { background: var(--bg-elevated); }
 
-/* El medallón del robot es negro por dentro: sobre fondo claro necesita
-   un borde que lo cierre, o parece un recorte pegado. */
-[data-theme="light"] .hero-image-wrap img {
+/* El medallón es negro por dentro: sobre fondo claro necesita un borde
+   que lo cierre, o parece un recorte pegado. */
+[data-theme="light"] .hero-image-wrap {
   box-shadow: 0 0 0 1px rgba(5,5,5,0.1), var(--shadow-md);
 }
 
 /* El logotipo es lima sólido y sobre blanco pierde definición */
-[data-theme="light"] .nav-logo img,
 [data-theme="light"] .footer-logo img { filter: brightness(0.72) saturate(1.3); }
 
 [data-theme="light"] ::-webkit-scrollbar-track { background: var(--bg-base); }

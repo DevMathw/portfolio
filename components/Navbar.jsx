@@ -1,11 +1,9 @@
 "use client";
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useActiveSection } from "@/components/hooks/useActiveSection";
 import { useMediaQuery } from "@/components/hooks/useMediaQuery";
 import { getTexts } from "@/components/language/texts";
-import { HAS_EXPERIENCE } from "@/components/Experience";
 
 /**
  * Navbar
@@ -15,11 +13,7 @@ import { HAS_EXPERIENCE } from "@/components/Experience";
  * - aria-current / aria-expanded para accesibilidad
  */
 
-// La experiencia solo entra si Experience.jsx tiene datos reales: si no,
-// esa sección no se renderiza y el enlace no llevaría a ninguna parte.
-const SECTION_IDS = HAS_EXPERIENCE
-  ? ["home", "service", "work", "experience", "about", "contact"]
-  : ["home", "service", "work", "about", "contact"];
+const SECTION_IDS = ["home", "service", "work", "about", "contact"];
 const NAV_HEIGHT = 56;
 const MOBILE_BREAKPOINT = 768;
 
@@ -92,7 +86,6 @@ export default function Navbar({ language, theme, toggleTheme }) {
     { id: "home", label: t.home },
     { id: "service", label: t.service },
     { id: "work", label: t.work },
-    ...(HAS_EXPERIENCE ? [{ id: "experience", label: t.experience }] : []),
     { id: "about", label: t.about },
     { id: "contact", label: t.contact },
   ];
@@ -116,7 +109,6 @@ export default function Navbar({ language, theme, toggleTheme }) {
               scrollTo("home");
             }}
           >
-            <Image src="/brand/mark.png" alt="" width={44} height={44} priority />
             mathw<span>.</span>dev
           </a>
 

@@ -15,7 +15,6 @@ const texts = {
       home: "Home",
       about: "About",
       service: "Services",
-      experience: "Experience",
       work: "Work",
       contact: "Contact",
       toggleLanguage: "Switch to Spanish",
@@ -32,10 +31,9 @@ const texts = {
       role: "Full-stack developer with 3+ years building internal business systems: approval workflows and MySQL databases. From the first line of code to production.",
       cta1: "Start a project",
       cta2: "See projects",
-      imageAlt: "mathw.dev brand mascot",
+      imageAlt: "mathw.dev logo",
       // Datos duros bajo los CTA: lo que un reclutador busca primero.
       meta: [
-        { term: "Experience", value: "3+ years" },
         { term: "Core stack", value: "PHP · JavaScript · React · Node" },
         { term: "Based in", value: "Colombia · UTC\u22125" },
       ],
@@ -51,11 +49,6 @@ const texts = {
         frontend: "Frontend",
         tooling: "Tooling & practice",
       },
-    },
-    experience: {
-      label: "Track record",
-      title: "Experience",
-      desc: "Where I've worked and what changed because of it.",
     },
 
     service: {
@@ -124,7 +117,6 @@ const texts = {
       home: "Inicio",
       about: "Sobre mí",
       service: "Servicios",
-      experience: "Experiencia",
       work: "Proyectos",
       contact: "Contacto",
       toggleLanguage: "Cambiar a inglés",
@@ -140,9 +132,8 @@ const texts = {
       role: "Desarrollador full-stack con más de 3 años construyendo sistemas internos de negocio: flujos de aprobación y bases de datos MySQL. Desde la primera línea de código hasta producción.",
       cta1: "Iniciar un proyecto",
       cta2: "Ver proyectos",
-      imageAlt: "Mascota de marca de mathw.dev",
+      imageAlt: "Logotipo de mathw.dev",
       meta: [
-        { term: "Experiencia", value: "3+ a\u00f1os" },
         { term: "Stack principal", value: "PHP \u00b7 JavaScript \u00b7 React \u00b7 Node" },
         { term: "Base", value: "Colombia \u00b7 UTC\u22125" },
       ],
@@ -157,11 +148,6 @@ const texts = {
         frontend: "Frontend",
         tooling: "Herramientas y práctica",
       },
-    },
-    experience: {
-      label: "Trayectoria",
-      title: "Experiencia",
-      desc: "Dónde he trabajado y qué cambió por haberlo hecho.",
     },
     service: {
       label: "Lo que ofrezco",

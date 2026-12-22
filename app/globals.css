@@ -421,21 +421,6 @@ body::before {
   overflow: hidden;
 }
 
-/* Retícula enmascarada: da profundidad y lectura "de producto" sin
-   cargar ninguna imagen. */
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(var(--border-subtle) 1px, transparent 1px),
-    linear-gradient(90deg, var(--border-subtle) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 18%, #000 18%, transparent 76%);
-  mask-image: radial-gradient(ellipse 72% 62% at 50% 18%, #000 18%, transparent 76%);
-  pointer-events: none;
-}
-
 /* Halo lima detrás del medallón */
 .hero::after {
   content: '';
@@ -1390,7 +1375,7 @@ footer {
   .site-nav, .hero-ctas, .mobile-menu, footer, .contact-form { display: none; }
 
   body { background: #fff; color: #000; font-size: 12pt; }
-  body::before, .hero::before, .hero::after { display: none; }
+  body::before, .hero::after { display: none; }
 
   .hero-inner, .about-grid, .contact-wrap { grid-template-columns: 1fr; }
   .projects-grid { grid-template-columns: 1fr 1fr; }

@@ -354,26 +354,55 @@ body::before {
   gap: var(--space-sm);
 }
 
-.lang-btn {
+/* Interruptor de idioma: las dos opciones a la vista con el pulgar sobre
+   la activa, para que se lea como conmutador y no como botón. Ambas miden
+   lo mismo (dos letras monoespaciadas), de ahí el translateX(100%). */
+.lang-switch {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-elevated);
+}
+.lang-switch::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+  transition: transform var(--duration) var(--ease-out);
+}
+.lang-switch[data-lang="en"]::before { transform: translateX(100%); }
+.lang-opt {
+  position: relative;
+  z-index: 1;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
+  gap: 5px;
+  padding: 4px 9px;
   text-decoration: none;
-  font-size: 0.75rem;
   font-family: var(--font-mono);
-  padding: 7px 11px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-default);
-  background: transparent;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all var(--duration);
+  font-size: 0.72rem;
   letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  transition: color var(--duration);
 }
-.lang-btn:hover {
-  border-color: var(--accent-line);
-  color: var(--accent-text);
+.lang-opt svg {
+  display: block;
+  border-radius: 2px;
+  opacity: 0.55;
+  filter: grayscale(1);
+  transition: opacity var(--duration), filter var(--duration);
 }
+.lang-opt.is-active { color: var(--text-primary); }
+.lang-opt:hover { color: var(--accent-text); }
+.lang-opt.is-active svg,
+.lang-opt:hover svg { opacity: 1; filter: none; }
 
 .theme-btn {
   width: 34px;
@@ -523,8 +552,7 @@ body::before {
 }
 
 /* Medallón de marca. El logotipo es un glifo lima sobre transparente, así
-   que el disco lo dibuja el CSS. Se queda oscuro también en tema claro a
-   propósito: es la placa de la marca, no una superficie de la interfaz. */
+   que el disco lo dibuja el CSS. */
 /* El arco exterior es CSS, no parte de la imagen. */
 .hero-image-wrap {
   position: relative;
@@ -946,6 +974,71 @@ body::before {
   color: var(--text-primary);
 }
 
+/* Lista desplegable con el aspecto del sitio. El <select> nativo no se
+   puede estilar por dentro, pero `appearance: base-select` entrega el
+   desplegable al CSS (Chrome/Edge 135+). Donde no existe, el navegador
+   dibuja su lista de siempre: nada se rompe, solo no mejora. */
+@supports (appearance: base-select) {
+  .form-group select,
+  .form-group select::picker(select) {
+    appearance: base-select;
+  }
+
+  .form-group select {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    /* La flecha pintada a mano sobra: base-select trae ::picker-icon */
+    background-image: none;
+    padding-right: 14px;
+  }
+  .form-group select::picker-icon {
+    margin-left: auto;
+    color: var(--text-tertiary);
+    transition: transform var(--duration) var(--ease-out);
+  }
+  .form-group select:open::picker-icon { transform: rotate(180deg); }
+
+  .form-group select::picker(select) {
+    min-width: anchor-size(width);
+    max-height: 290px;
+    overflow-y: auto;
+    margin-top: 6px;
+    padding: 6px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-md);
+    background: var(--bg-elevated);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .form-group select option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    cursor: pointer;
+  }
+  .form-group select option:hover,
+  .form-group select option:focus {
+    background: var(--bg-hover);
+    color: var(--text-primary);
+  }
+  .form-group select option:checked { color: var(--text-primary); }
+  /* La marca de selección se genera antes del texto: `order` la manda al
+     final para que el texto quede a la izquierda, como el resto del
+     formulario. */
+  .form-group select option::checkmark {
+    order: 1;
+    margin-left: auto;
+    color: var(--accent-text);
+  }
+}
+
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1244,7 +1337,7 @@ footer {
   .hamburger { display: flex; }
 
   /* Objetivo táctil cómodo: con ratón 34px basta, con el pulgar no. */
-  .lang-btn,
+  .lang-switch,
   .theme-btn,
   .hamburger {
     min-width: 44px;
@@ -1333,9 +1426,16 @@ footer {
 
 /* El medallón es negro por dentro: sobre fondo claro necesita un borde
    que lo cierre, o parece un recorte pegado. */
+/* En claro la placa negra se lee como un punto de tinta, no como marca:
+   se invierte a disco claro y el glifo se oscurece igual que en el pie. */
 [data-theme="light"] .hero-image-wrap {
-  box-shadow: 0 0 0 1px rgba(5,5,5,0.1), var(--shadow-md);
+  background:
+    radial-gradient(circle at 50% 34%, rgba(170,216,18,0.18), transparent 70%),
+    var(--bg-surface);
+  border-color: rgba(5,5,5,0.08);
+  box-shadow: var(--shadow-md);
 }
+[data-theme="light"] .hero-image-wrap img { filter: brightness(0.72) saturate(1.3); }
 
 /* El logotipo es lima sólido y sobre blanco pierde definición */
 [data-theme="light"] .footer-logo img { filter: brightness(0.72) saturate(1.3); }

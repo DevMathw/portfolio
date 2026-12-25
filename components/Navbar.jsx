@@ -17,6 +17,29 @@ const SECTION_IDS = ["home", "service", "work", "about", "contact"];
 const NAV_HEIGHT = 56;
 const MOBILE_BREAKPOINT = 768;
 
+/* Banderas en SVG y no emoji: Windows no dibuja los emoji de bandera,
+   muestra las dos letras del país. */
+const FLAGS = {
+  es: (
+    <svg viewBox="0 0 20 14" width="18" height="13" aria-hidden="true">
+      <rect width="20" height="14" fill="#c60b1e" />
+      <rect y="3.5" width="20" height="7" fill="#ffc400" />
+    </svg>
+  ),
+  en: (
+    <svg viewBox="0 0 20 14" width="18" height="13" aria-hidden="true">
+      <rect width="20" height="14" fill="#ffffff" />
+      {/* 7 franjas en lugar de 13: a 18px las reales se emborronan */}
+      <g fill="#b22234">
+        {[0, 2, 4, 6, 8, 10, 12].map((y) => (
+          <rect key={y} y={y} width="20" height="1" />
+        ))}
+      </g>
+      <rect width="9" height="7" fill="#3c3b6e" />
+    </svg>
+  ),
+};
+
 export default function Navbar({ language, theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuRequested, setMenuRequested] = useState(false);
@@ -30,7 +53,6 @@ export default function Navbar({ language, theme, toggleTheme }) {
   const menuOpen = menuRequested && isMobile;
 
   const t = getTexts(language).nav;
-  const other = language === "en" ? "es" : "en";
 
   useEffect(() => {
     const onScroll = () => {
@@ -133,18 +155,34 @@ export default function Navbar({ language, theme, toggleTheme }) {
 
           {/* Controles */}
           <div className="nav-right">
-            {/* Toggle idioma */}
-            {/* Enlace y no botón: cambiar de idioma ES navegar. Así el
-                lector de pantalla lo anuncia como enlace, funciona abrir en
-                pestaña nueva, y Google puede rastrear la otra versión. */}
-            <Link className="lang-btn" href={`/${other}`} hrefLang={other}>
-              <span lang={other}>{other.toUpperCase()}</span>
-              {/* Texto oculto en vez de aria-label: un aria-label SUSTITUYE
-                  al texto visible, y entonces el nombre accesible ("Cambiar
-                  a inglés") ya no contiene lo que se lee en pantalla ("EN"),
-                  así que el control por voz no encuentra el botón. */}
-              <span className="sr-only">{t.toggleLanguage}</span>
-            </Link>
+            {/* Interruptor de idioma. Orden fijo ES|EN para que el pulgar
+                se desplace; solo la opción inactiva es enlace. Enlace y no
+                botón: cambiar de idioma ES navegar. Así el lector de
+                pantalla lo anuncia como enlace, funciona abrir en pestaña
+                nueva, y Google puede rastrear la otra versión. */}
+            <div className="lang-switch" data-lang={language}>
+              {["es", "en"].map((code) =>
+                code === language ? (
+                  /* Oculto al lector: es estado, y su texto visible rompería
+                     la coincidencia con el nombre accesible del enlace. */
+                  <span key={code} className="lang-opt is-active" aria-hidden="true">
+                    {FLAGS[code]}
+                    {code.toUpperCase()}
+                  </span>
+                ) : (
+                  <Link key={code} className="lang-opt" href={`/${code}`} hrefLang={code} lang={code}>
+                    {FLAGS[code]}
+                    {code.toUpperCase()}
+                    {/* Texto oculto en vez de aria-label: un aria-label
+                        SUSTITUYE al texto visible, y entonces el nombre
+                        accesible ("Cambiar a inglés") ya no contiene lo que
+                        se lee en pantalla ("EN"), así que el control por voz
+                        no encuentra el enlace. */}
+                    <span className="sr-only">{t.toggleLanguage}</span>
+                  </Link>
+                )
+              )}
+            </div>
 
             {/* Toggle tema */}
             <button

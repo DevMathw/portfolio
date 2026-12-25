@@ -28,7 +28,7 @@ const texts = {
       status: "Open to remote roles and freelance projects",
       headline: "Software your team",
       headlineAccent: "uses every day.",
-      role: "Full-stack developer with 3+ years building internal business systems: approval workflows and MySQL databases. From the first line of code to production.",
+      role: "Full-stack developer building internal business systems: approval workflows and MySQL databases. From the first line of code to production.",
       cta1: "Start a project",
       cta2: "See projects",
       imageAlt: "mathw.dev logo",
@@ -41,7 +41,7 @@ const texts = {
 
     about: {
       label: "About Me",
-      bio: "I'm a full-stack developer with 3+ years of experience building real-world web applications. I work across frontend and backend, creating clean user interfaces, reliable APIs, and scalable solutions that solve real business problems.",
+      bio: "I'm a full-stack developer building real-world web applications. I work across frontend and backend, creating clean user interfaces, reliable APIs, and scalable solutions that solve real business problems.",
       skillsTitle: "Core stack",
       cvLink: "Download CV (PDF)",
       stackGroups: {
@@ -129,7 +129,7 @@ const texts = {
       status: "Abierto a roles remotos y proyectos freelance",
       headline: "Software que tu operación",
       headlineAccent: "usa todos los días.",
-      role: "Desarrollador full-stack con más de 3 años construyendo sistemas internos de negocio: flujos de aprobación y bases de datos MySQL. Desde la primera línea de código hasta producción.",
+      role: "Desarrollador full-stack que construye sistemas internos de negocio: flujos de aprobación y bases de datos MySQL. Desde la primera línea de código hasta producción.",
       cta1: "Iniciar un proyecto",
       cta2: "Ver proyectos",
       imageAlt: "Logotipo de mathw.dev",
@@ -140,7 +140,7 @@ const texts = {
     },
     about: {
       label: "Sobre mí",
-      bio: "Soy desarrollador full-stack con más de 3 años de experiencia construyendo aplicaciones web reales. Trabajo en frontend y backend, creando interfaces limpias, APIs confiables y soluciones escalables que resuelven problemas reales de negocio.",
+      bio: "Soy desarrollador full-stack y construyo aplicaciones web reales. Trabajo en frontend y backend, creando interfaces limpias, APIs confiables y soluciones escalables que resuelven problemas reales de negocio.",
       skillsTitle: "Stack principal",
       cvLink: "Descargar CV (PDF)",
       stackGroups: {
